@@ -67,18 +67,126 @@ section{max-width:1120px;padding:76px 24px}
 #intencao{background:#fff9;margin:20px auto;border:1px solid #e9dff0}
 .escuro{background:radial-gradient(ellipse at 50% 0%,#65418a,#28123e 70%);max-width:none;padding:76px 20px}
 .escuro h2{font-size:clamp(2rem,4vw,3rem)}.sobretitulo{font-size:11px;letter-spacing:3px;color:#e8d3a0}
-.baralho{display:flex;justify-content:center;gap:clamp(12px,4vw,36px);margin:34px auto 20px;perspective:1000px}
-.carta-fisica{width:clamp(105px,17vw,165px);height:clamp(160px,25vw,245px);padding:12px;border:2px solid #d8bd82!important;border-radius:12px!important;background:linear-gradient(145deg,#6d4a91,#2a143f)!important;box-shadow:0 14px 30px #12071f88,inset 0 0 0 4px #ffffff20!important;color:#f6e8c9!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;position:relative;transition:transform .45s!important}
-.carta-fisica:before{content:"";position:absolute;inset:9px;border:1px solid #d8bd82;border-radius:7px}
-.carta-fisica span{font-size:54px;text-shadow:0 0 18px #f3d99c}.carta-fisica small{font-size:10px;letter-spacing:3px}
-.carta-fisica:hover{transform:translateY(-12px) rotateY(8deg)!important}
-.carta-fisica.revelada{background:linear-gradient(145deg,#f5e8d4,#d9c3e8)!important;color:#48285d!important;transform:rotateY(180deg)}
-#carta{max-width:540px;margin:24px auto 0;padding:18px;border:1px solid #d8bd82;border-radius:16px;background:#ffffff12}
-figure{overflow:hidden;background:#fff;padding:10px;box-shadow:0 10px 30px #32164f0d}
-figure a{text-decoration:none;display:inline-block;padding:8px 0}
-.lojas div{border:1px solid #eee4f3;box-shadow:0 8px 28px #32164f0b}
-@media(max-width:719px){header{flex-wrap:wrap;gap:12px}.topo{grid-template-columns:1fr;min-height:auto}.topo>div:first-child{padding:12px 0}.palco{max-width:440px;margin:auto}nav{width:100%;justify-content:space-between;gap:2px}nav a{font-size:12px;padding:7px}.baralho{gap:10px}.carta-fisica{width:29vw;height:42vw}}
+.baralho {
+  display: flex;
+  justify-content: center;
+  gap: clamp(14px, 4vw, 38px);
+  margin: 34px auto 20px;
+  perspective: 1200px;
+}
 
+.carta-tarot {
+  width: clamp(102px, 28vw, 180px);
+  aspect-ratio: 2 / 3.4;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  perspective: 1200px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.carta-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.carta-tarot.revelada .carta-inner {
+  transform: rotateY(180deg);
+}
+
+.carta-tarot:not(.revelada):hover .carta-inner {
+  transform: translateY(-10px) rotateZ(-1.5deg);
+}
+
+.carta-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  box-shadow: 0 18px 36px rgba(10, 4, 18, 0.6), 0 0 0 1px rgba(213, 179, 107, 0.45);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Verso estilo tarô místico */
+.carta-verso {
+  background:
+    radial-gradient(circle at 50% 50%, rgba(213, 179, 107, 0.16) 0%, transparent 60%),
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.025) 0 2px, transparent 2px 8px),
+    linear-gradient(155deg, #4b2a73 0%, #241038 55%, #160924 100%);
+  padding: 9px;
+}
+
+.tarot-moldura {
+  width: 100%;
+  height: 100%;
+  border: 1.5px solid #d5b36b;
+  border-radius: 8px;
+  outline: 1px solid rgba(213, 179, 107, 0.35);
+  outline-offset: -5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  color: #f4dfae;
+}
+
+.tarot-sol {
+  font-size: clamp(32px, 8vw, 56px);
+  text-shadow: 0 0 18px rgba(244, 223, 174, 0.7);
+}
+
+.tarot-moldura small {
+  font-size: 9px;
+  letter-spacing: 3px;
+}
+
+/* Frente estilo pergaminho clássico */
+.carta-frente {
+  transform: rotateY(180deg);
+  background:
+    radial-gradient(circle at 50% 25%, #fffdf8 0%, #f1e4cc 68%, #e2cfa9 100%);
+  color: #32164f;
+  padding: 14px 10px;
+  border: 6px solid #f7efde;
+  outline: 1.5px solid #c9a24b;
+  outline-offset: -11px;
+  justify-content: space-between;
+  text-align: center;
+}
+
+.tarot-numeral {
+  font: 600 12px/1 Fraunces, serif;
+  letter-spacing: 2px;
+  color: #8c6a2b;
+}
+
+.tarot-icone {
+  font-size: clamp(34px, 8vw, 54px);
+  color: #45215f;
+  filter: drop-shadow(0 4px 10px rgba(69, 33, 95, 0.2));
+}
+
+.carta-frente strong {
+  font: 600 clamp(13px, 3.2vw, 17px)/1.1 Fraunces, serif;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.carta-frente small {
+  font-size: clamp(10px, 2.3vw, 12px);
+  line-height: 1.3;
+  color: #4a335c;
+}
 /* === Efeitos: rastro do mouse + neblina === */
 .page-cursor-trail{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2147483647}
 .topo,#cartas{position:relative;overflow:hidden}
