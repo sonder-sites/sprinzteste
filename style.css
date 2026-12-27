@@ -1,0 +1,80 @@
+:root{--roxo:#45215f;--lilas:#d9c8ea;--nevoa:#f6f1fa;--ouro:#c9a24b;--tinta:#2b1c36}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{background:var(--nevoa);color:var(--tinta);font:17px/1.6 'Nunito Sans',sans-serif;padding-bottom:90px}
+h1,h2,h3{font-family:Fraunces,serif;font-weight:400;line-height:1.15}h1{font-size:clamp(2.4rem,7vw,4.2rem)}h2{font-size:2rem;margin-bottom:12px}
+img{display:block;width:100%;border-radius:12px}
+.aviso{background:var(--lilas);text-align:center;font-size:13px;padding:6px}
+section{max-width:960px;margin:auto;padding:52px 20px}
+.topo{display:grid;gap:28px;align-items:center}.topo img{border-radius:200px 200px 12px 12px;box-shadow:0 0 50px #b58ad066}
+button,.btn{font:700 16px 'Nunito Sans',sans-serif;border:1px solid var(--roxo);border-radius:30px;padding:11px 20px;background:none;color:var(--roxo);cursor:pointer;text-decoration:none;display:inline-block}
+.cheio,button[aria-pressed=true]{background:var(--roxo);color:#fff}
+:focus-visible{outline:3px solid var(--ouro);outline-offset:3px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+#pedra{background:#fff;border-left:4px solid var(--cor,var(--ouro));padding:20px;border-radius:8px;transition:border-color .5s}
+#pedra.muda{animation:surge .5s}@keyframes surge{from{opacity:0;transform:translateY(6px)}}
+.grade{display:grid;grid-template-columns:repeat(2,1fr);gap:22px 14px}
+figure img{aspect-ratio:3/4;object-fit:cover}figcaption{margin:8px 0;font-family:Fraunces,serif;font-size:1.15rem}
+figure a{color:var(--roxo);font-weight:700;font-size:15px}
+.escuro{background:var(--roxo);color:#fff;max-width:none;text-align:center}
+.escuro button{border-color:var(--lilas);color:#fff;margin:6px}#carta{min-height:3.5em;margin-top:18px;font:1.3rem Fraunces,serif}
+.lojas{display:grid;gap:16px;margin-top:18px}.lojas div{background:#fff;padding:20px;border-radius:12px}
+.zap{position:fixed;left:16px;right:16px;bottom:14px;text-align:center;max-width:360px;margin:auto;box-shadow:0 6px 24px #2b1c3655}
+@media(min-width:720px){.topo,.lojas{grid-template-columns:1fr 1fr}.grade{grid-template-columns:repeat(3,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+body{--cor:#e59ab0;overflow-x:hidden}
+header{display:flex;justify-content:space-between;align-items:center;max-width:960px;margin:auto;padding:10px 20px}
+header img{width:64px}nav{display:flex;gap:14px}nav a{color:var(--roxo);font-weight:700;font-size:14px;text-decoration:none}
+.palco{position:relative}
+.gema{display:block;width:44px;height:92px;clip-path:polygon(50% 0,100% 24%,100% 76%,50% 100%,0 76%,0 24%);background:linear-gradient(105deg,#fff9 0 8%,transparent 30%),linear-gradient(90deg,var(--cor) 50%,color-mix(in srgb,var(--cor),#000 30%) 50%);animation:flutua 4s ease-in-out infinite;transition:.6s}
+.g1{position:absolute;left:-10px;bottom:40px}.g2{position:absolute;right:-6px;top:60px;scale:.6;animation-delay:-2s}
+@keyframes flutua{50%{transform:translateY(-16px) rotate(8deg)}}
+.duo{display:flex;gap:22px;align-items:center}.duo #pedra{flex:1}.grande{width:70px;height:148px;flex:none}
+.fala{display:flex;gap:12px;align-items:center;margin-bottom:24px}.fala img{width:86px;flex:none;animation:flutua 6s ease-in-out infinite}
+.fala p{background:#fff;padding:12px 16px;border-radius:18px 18px 18px 2px}
+.mini{width:76px;margin:0 auto 12px}
+#joia{max-width:340px;width:100%;display:block;margin:10px auto}
+.conta{fill:var(--cor);stroke:#fff8;stroke-width:2;animation:surge .5s both}
+.pingente{fill:var(--cor);stroke:var(--ouro);stroke-width:4;transform-origin:150px 220px;animation:balanca 3s ease-in-out infinite}
+@keyframes balanca{0%,100%{rotate:-5deg}50%{rotate:5deg}}
+.trilho{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}
+.trilho figure{flex:0 0 68%;max-width:280px;scroll-snap-align:center}.trilho img{transition:transform .5s}.trilho figure:hover img{transform:rotate(-2deg) scale(.96)}
+.escuro button{width:92px;height:136px;border-radius:12px;background:linear-gradient(160deg,#6d3a93,#2b1c36);transition:.4s}
+.escuro button:hover,.escuro button:focus{transform:translateY(-10px) rotateY(12deg)}
+#carta:not(:empty){animation:surge .6s}
+.brilho{position:fixed;width:8px;height:8px;background:var(--ouro);rotate:45deg;pointer-events:none;animation:some .7s forwards}
+@keyframes some{to{opacity:0;transform:translateY(20px) scale(.2)}}
+.revela{opacity:0;transform:translateY(24px);transition:.7s}.visto{opacity:1;transform:none}
+
+.zap{position:fixed;left:auto;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));width:62px;height:62px;margin:0;border-radius:50%;background:#1fa855;display:grid;place-items:center;box-shadow:0 8px 24px #0005;z-index:20;animation:pulsa 2.6s infinite}
+.zap svg{width:36px}@keyframes pulsa{0%{box-shadow:0 0 0 0 #1fa85599}70%,100%{box-shadow:0 0 0 18px #1fa85500}}
+.palco{min-width:0}#fada{width:100%;max-width:440px;aspect-ratio:3/4;display:block;margin:auto;filter:drop-shadow(0 0 28px #b58ad0aa)}
+.nota{font-size:13px;opacity:.75}
+
+/* SPRINZ — modernização visual */
+:root{--roxo:#32164f;--lilas:#cbb4e8;--nevoa:#f8f4fb;--ouro:#d5b36b;--tinta:#2c1b38}
+body{background:radial-gradient(ellipse at 50% 0%,#eee2f7 0,var(--nevoa) 48%);color:var(--tinta)}
+header{max-width:1180px;padding:18px 24px}
+.marca{display:flex;align-items:center;gap:10px;color:var(--roxo);text-decoration:none}
+.marca-simbolo{width:46px;height:46px;border:1px solid var(--ouro);border-radius:50%;display:grid;place-items:center;font-size:30px;color:var(--ouro)}
+.marca strong{display:block;font:600 28px/1 Fraunces,serif;letter-spacing:3px}.marca small{display:block;font-size:11px;letter-spacing:1.5px}
+nav a{padding:9px 12px;border-radius:20px;transition:.2s}nav a:hover{background:#e9def2}
+section{max-width:1120px;padding:76px 24px}
+.topo{min-height:580px;grid-template-columns:1fr 1fr;gap:42px}.topo>div:first-child{padding:24px 0}.topo p{max-width:520px;font-size:18px}
+.palco{border-radius:48% 48% 18px 18px;background:radial-gradient(ellipse,#e5d4f5 0,#d4bce9 46%,transparent 72%);overflow:hidden}
+#fada{max-width:520px;filter:drop-shadow(0 20px 28px #54306b44)}
+.btn{transition:transform .2s,box-shadow .2s}.btn:hover,button:hover{transform:translateY(-2px);box-shadow:0 8px 24px #4b286322}
+#intencao{background:#fff9;margin:20px auto;border:1px solid #e9dff0}
+.escuro{background:radial-gradient(ellipse at 50% 0%,#65418a,#28123e 70%);max-width:none;padding:76px 20px}
+.escuro h2{font-size:clamp(2rem,4vw,3rem)}.sobretitulo{font-size:11px;letter-spacing:3px;color:#e8d3a0}
+.baralho{display:flex;justify-content:center;gap:clamp(12px,4vw,36px);margin:34px auto 20px;perspective:1000px}
+.carta-fisica{width:clamp(105px,17vw,165px);height:clamp(160px,25vw,245px);padding:12px;border:2px solid #d8bd82!important;border-radius:12px!important;background:linear-gradient(145deg,#6d4a91,#2a143f)!important;box-shadow:0 14px 30px #12071f88,inset 0 0 0 4px #ffffff20!important;color:#f6e8c9!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;position:relative;transition:transform .45s!important}
+.carta-fisica:before{content:"";position:absolute;inset:9px;border:1px solid #d8bd82;border-radius:7px}
+.carta-fisica span{font-size:54px;text-shadow:0 0 18px #f3d99c}.carta-fisica small{font-size:10px;letter-spacing:3px}
+.carta-fisica:hover{transform:translateY(-12px) rotateY(8deg)!important}
+.carta-fisica.revelada{background:linear-gradient(145deg,#f5e8d4,#d9c3e8)!important;color:#48285d!important;transform:rotateY(180deg)}
+#carta{max-width:540px;margin:24px auto 0;padding:18px;border:1px solid #d8bd82;border-radius:16px;background:#ffffff12}
+figure{overflow:hidden;background:#fff;padding:10px;box-shadow:0 10px 30px #32164f0d}
+figure a{text-decoration:none;display:inline-block;padding:8px 0}
+.lojas div{border:1px solid #eee4f3;box-shadow:0 8px 28px #32164f0b}
+@media(max-width:719px){header{flex-wrap:wrap;gap:12px}.topo{grid-template-columns:1fr;min-height:auto}.topo>div:first-child{padding:12px 0}.palco{max-width:440px;margin:auto}nav{width:100%;justify-content:space-between;gap:2px}nav a{font-size:12px;padding:7px}.baralho{gap:10px}.carta-fisica{width:29vw;height:42vw}}

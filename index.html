@@ -1,0 +1,43 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Sprinz Acessórios | Vista-se de energia</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+<header><a class="marca" href="#" aria-label="SPRINZ início"><span class="marca-simbolo">✧</span><span><strong>SPRINZ</strong><small>Produtos Esotéricos</small></span></a><nav><a href="#intencao">Pedras</a><a href="#monte">Monte a sua</a><a href="#onde">Onde fica</a></nav></header>
+<section class="topo"><div><h1>Vista-se de energia</h1>
+<p style="margin:16px 0 24px">Cristais, acessórios, incensos e decoração em Aracaju, desde 2019. Escolha com calma e venha sentir de perto.</p>
+<a class="btn cheio" href="#intencao">Escolher minha pedra</a> <a class="btn" href="#onde">Ver onde fica</a></div>
+<div class="palco" id="palco"><canvas id="fada" role="img" aria-label="Fadinha mascote da Sprinz"></canvas></div></section>
+
+<section id="intencao"><div class="fala"><img src="fada.png" onerror="this.onerror=null;this.src='guia.png'" alt="Guia da Sprinz"><p>Oi, eu vim te guiar. Toque no que você busca.</p></div><h2>O que você busca hoje?</h2>
+<div class="chips" id="chips"></div><div class="duo"><i class="gema grande" aria-hidden="true"></i><div id="pedra" aria-live="polite"></div></div></section>
+<section id="monte"><h2>Agora vista a sua</h2><p>Escolha a peça. A cor segue a pedra que você selecionou.</p>
+<div class="chips"><button data-p="colar" aria-pressed="true">Colar</button><button data-p="pulseira" aria-pressed="false">Pulseira</button></div>
+<svg id="joia" viewBox="0 0 300 300" role="img" aria-label="Ilustração da peça"></svg>
+<p style="text-align:center"><a class="btn" id="pedir" data-msg="">Perguntar se tem na loja</a></p></section>
+
+<section><h2>Peças para levar com você</h2><p style="margin-bottom:20px">Cada pedra natural é única. Pergunte o que está disponível hoje.</p>
+<div class="grade trilho">
+<figure><img loading="lazy" src="https://images.unsplash.com/photo-1705326452390-3ecf6070595f?fm=jpg&fit=crop&w=900&h=1200&q=85" alt="Colares, imagem ilustrativa"><figcaption>Colares</figcaption><a data-msg="Oi! Quero ver os colares">Ver disponíveis</a></figure>
+<figure><img loading="lazy" src="https://images.unsplash.com/photo-1722410180687-b05b50922362?fm=jpg&fit=crop&w=900&h=1200&q=85" alt="Conjuntos, imagem ilustrativa"><figcaption>Conjuntos</figcaption><a data-msg="Oi! Quero ver os conjuntos">Ver disponíveis</a></figure>
+<figure><img loading="lazy" src="https://images.unsplash.com/photo-1551947391-249dcb8ed976?fm=jpg&fit=crop&w=900&h=1200&q=85" alt="Pingentes, imagem ilustrativa"><figcaption>Pingentes</figcaption><a data-msg="Oi! Quero ver os pingentes">Ver disponíveis</a></figure>
+<figure><img loading="lazy" src="https://images.unsplash.com/photo-1773929345739-94db8a4ccd0c?fm=jpg&fit=crop&w=900&h=1200&q=85" alt="Delicados, imagem ilustrativa"><figcaption>Delicados</figcaption><a data-msg="Oi! Quero ver as peças delicadas">Ver disponíveis</a></figure>
+<figure><img loading="lazy" src="https://images.unsplash.com/photo-1632980205460-e490e885e848?fm=jpg&fit=crop&w=900&h=1200&q=85" alt="Cristais, imagem ilustrativa"><figcaption>Cristais</figcaption><a data-msg="Oi! Quero ver os cristais">Ver disponíveis</a></figure>
+<figure><img loading="lazy" src="https://images.unsplash.com/photo-1579206593127-8ccc44dc661c?fm=jpg&fit=crop&w=900&h=1200&q=85" alt="Geodos, imagem ilustrativa"><figcaption>Geodos</figcaption><a data-msg="Oi! Quero ver os geodos">Ver disponíveis</a></figure>
+<figure><img loading="lazy" src="https://images.unsplash.com/photo-1567113463224-37cf03ba4577?fm=jpg&fit=crop&w=900&h=1200&q=85" alt="Pedras, imagem ilustrativa"><figcaption>Pedras</figcaption><a data-msg="Oi! Quero ver as pedras">Ver disponíveis</a></figure>
+</div><p class="nota">Fotos ilustrativas (Unsplash). Consulte as peças disponíveis na loja.</p></section>
+
+<section class="escuro" id="cartas"><img class="mini" src="fada.png" alt="Fadinha SPRINZ"><p class="sobretitulo">UM MOMENTO PARA VOCÊ</p><h2>Escolha uma carta</h2><p>Respire, observe e siga sua intuição.</p>
+<div class="baralho">
+<button class="carta-fisica" data-c="Equilíbrio: cuide do seu tempo com gentileza." aria-label="Revelar carta um"><span>✧</span><small>SPRINZ</small></button>
+<button class="carta-fisica" data-c="Intuição: escute o que você já sabe." aria-label="Revelar carta dois"><span>☾</span><small>SPRINZ</small></button>
+<button class="carta-fisica" data-c="Recomeço: dê um pequeno passo hoje." aria-label="Revelar carta três"><span>✦</span><small>SPRINZ</small></button>
+</div><p id="carta" aria-live="polite"></p></section>
+
+<section id="onde"><h2>Venha ver a pedra na sua mão</h2><div class="lojas">
+<div><h3>Shopping Jardins</h3><p>Em frente à Casa da Cópia.</p><a href="https://www.google.com/maps/search/?api=1&query=Shopping+Jardins+Aracaju">Como chegar</a></div>
+<div><h3>Feira do Turista, na Orla</h3><p>Box 93.</p><a href="https://www.google.com/maps/search/?api=1&query=Feira+do+Turista+Orla+de+Atalaia+Aracaju">Como chegar</a></div></div>
+<p style="margin-top:16px;font-size:14px">Os significados das pedras vêm de tradições e não substituem cuidados de saúde.</p></section>
+
+<a class="zap" data-msg="Oi! Vim pelo site" aria-label="Falar no WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="none" stroke="#fff" stroke-width="2.4" d="M5 27l2-6a12 12 0 1 1 4 4z"/><path fill="#fff" d="M12 10l3 1 1 3-1 2q2 4 5 5l2-2 3 2q0 3-3 3c-6 0-12-7-12-11q0-2 2-3z"/></svg></a>
+<script src="script.js"></script></body></html>
