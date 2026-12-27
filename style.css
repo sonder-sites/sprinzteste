@@ -78,3 +78,10 @@ figure{overflow:hidden;background:#fff;padding:10px;box-shadow:0 10px 30px #3216
 figure a{text-decoration:none;display:inline-block;padding:8px 0}
 .lojas div{border:1px solid #eee4f3;box-shadow:0 8px 28px #32164f0b}
 @media(max-width:719px){header{flex-wrap:wrap;gap:12px}.topo{grid-template-columns:1fr;min-height:auto}.topo>div:first-child{padding:12px 0}.palco{max-width:440px;margin:auto}nav{width:100%;justify-content:space-between;gap:2px}nav a{font-size:12px;padding:7px}.baralho{gap:10px}.carta-fisica{width:29vw;height:42vw}}
+
+/* === Efeitos: rastro do mouse + neblina === */
+.page-cursor-trail{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2147483647}
+.topo,#cartas{position:relative;overflow:hidden}
+.topo>*:not(.hero-fog),#cartas>*:not(.hero-fog){position:relative;z-index:2}
+.hero-fog{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.hero-fog.fog-fallback{background:radial-gradient(ellipse at 25% 60%,rgba(229,212,245,.4),transparent 55%),radial-gradient(ellipse at 78% 42%,rgba(213,179,107,.22),transparent 58%)}
