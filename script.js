@@ -14,10 +14,16 @@ document.querySelectorAll("#chips button").forEach(x=>x.setAttribute("aria-press
 d.style.setProperty("--cor",c);d.innerHTML=`<h3>${n}</h3><p>${t}</p><a data-msg="Oi! Quero conhecer ${n}">Perguntar sobre ${n}</a>`;
 d.classList.remove("muda");void d.offsetWidth;d.classList.add("muda");document.body.style.setProperty("--cor",c);atual=n;joia();liga()}
 Object.keys(P).forEach((k,i)=>{const b=document.createElement("button");b.textContent=k;b.onclick=()=>escolhe(k,b);chips.append(b);if(!i)escolhe(k,b)});
-document.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{
-  document.querySelectorAll("[data-c]").forEach(x=>{x.classList.remove("revelada");x.disabled=false});
-  b.classList.add("revelada");b.disabled=true;
-  carta.textContent="";requestAnimationFrame(()=>carta.textContent=b.dataset.c);
+document.querySelectorAll('.carta-tarot').forEach(b => b.onclick = () => {
+  const jaAberta = b.classList.contains('revelada');
+  document.querySelectorAll('.carta-tarot').forEach(x => x.classList.remove('revelada'));
+  if (!jaAberta) {
+    b.classList.add('revelada');
+    carta.textContent = '';
+    requestAnimationFrame(() => carta.textContent = b.dataset.c);
+  } else {
+    carta.textContent = '';
+  }
 });
 
 // brilhos ao toque e revelação das seções
