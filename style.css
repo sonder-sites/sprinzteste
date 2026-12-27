@@ -1,89 +1,476 @@
-:root{--roxo:#45215f;--lilas:#d9c8ea;--nevoa:#f6f1fa;--ouro:#c9a24b;--tinta:#2b1c36}
-*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
-body{background:var(--nevoa);color:var(--tinta);font:17px/1.6 'Nunito Sans',sans-serif;padding-bottom:90px}
-h1,h2,h3{font-family:Fraunces,serif;font-weight:400;line-height:1.15}h1{font-size:clamp(2.4rem,7vw,4.2rem)}h2{font-size:2rem;margin-bottom:12px}
-img{display:block;width:100%;border-radius:12px}
-.aviso{background:var(--lilas);text-align:center;font-size:13px;padding:6px}
-section{max-width:960px;margin:auto;padding:52px 20px}
-.topo{display:grid;gap:28px;align-items:center}.topo img{border-radius:200px 200px 12px 12px;box-shadow:0 0 50px #b58ad066}
-button,.btn{font:700 16px 'Nunito Sans',sans-serif;border:1px solid var(--roxo);border-radius:30px;padding:11px 20px;background:none;color:var(--roxo);cursor:pointer;text-decoration:none;display:inline-block}
-.cheio,button[aria-pressed=true]{background:var(--roxo);color:#fff}
-:focus-visible{outline:3px solid var(--ouro);outline-offset:3px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
-#pedra{background:#fff;border-left:4px solid var(--cor,var(--ouro));padding:20px;border-radius:8px;transition:border-color .5s}
-#pedra.muda{animation:surge .5s}@keyframes surge{from{opacity:0;transform:translateY(6px)}}
-.grade{display:grid;grid-template-columns:repeat(2,1fr);gap:22px 14px}
-figure img{aspect-ratio:3/4;object-fit:cover}figcaption{margin:8px 0;font-family:Fraunces,serif;font-size:1.15rem}
-figure a{color:var(--roxo);font-weight:700;font-size:15px}
-.escuro{background:var(--roxo);color:#fff;max-width:none;text-align:center}
-.escuro button{border-color:var(--lilas);color:#fff;margin:6px}#carta{min-height:3.5em;margin-top:18px;font:1.3rem Fraunces,serif}
-.lojas{display:grid;gap:16px;margin-top:18px}.lojas div{background:#fff;padding:20px;border-radius:12px}
-.zap{position:fixed;left:16px;right:16px;bottom:14px;text-align:center;max-width:360px;margin:auto;box-shadow:0 6px 24px #2b1c3655}
-@media(min-width:720px){.topo,.lojas{grid-template-columns:1fr 1fr}.grade{grid-template-columns:repeat(3,1fr)}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* === Variáveis e Reset === */
+:root {
+  --roxo: #32164f;
+  --roxo-medio: #4b2a73;
+  --lilas: #cbb4e8;
+  --nevoa: #f8f4fb;
+  --ouro: #d5b36b;
+  --tinta: #2c1b38;
+  --cor: #e59ab0;
+}
 
-body{--cor:#e59ab0;overflow-x:hidden}
-header{display:flex;justify-content:space-between;align-items:center;max-width:960px;margin:auto;padding:10px 20px}
-header img{width:64px}nav{display:flex;gap:14px}nav a{color:var(--roxo);font-weight:700;font-size:14px;text-decoration:none}
-.palco{position:relative}
-.gema{display:block;width:44px;height:92px;clip-path:polygon(50% 0,100% 24%,100% 76%,50% 100%,0 76%,0 24%);background:linear-gradient(105deg,#fff9 0 8%,transparent 30%),linear-gradient(90deg,var(--cor) 50%,color-mix(in srgb,var(--cor),#000 30%) 50%);animation:flutua 4s ease-in-out infinite;transition:.6s}
-.g1{position:absolute;left:-10px;bottom:40px}.g2{position:absolute;right:-6px;top:60px;scale:.6;animation-delay:-2s}
-@keyframes flutua{50%{transform:translateY(-16px) rotate(8deg)}}
-.duo{display:flex;gap:22px;align-items:center}.duo #pedra{flex:1}.grande{width:70px;height:148px;flex:none}
-.fala{display:flex;gap:12px;align-items:center;margin-bottom:24px}.fala img{width:86px;flex:none;animation:flutua 6s ease-in-out infinite}
-.fala p{background:#fff;padding:12px 16px;border-radius:18px 18px 18px 2px}
-.mini{width:76px;margin:0 auto 12px}
-#joia{max-width:340px;width:100%;display:block;margin:10px auto}
-.conta{fill:var(--cor);stroke:#fff8;stroke-width:2;animation:surge .5s both}
-.pingente{fill:var(--cor);stroke:var(--ouro);stroke-width:4;transform-origin:150px 220px;animation:balanca 3s ease-in-out infinite}
-@keyframes balanca{0%,100%{rotate:-5deg}50%{rotate:5deg}}
-.trilho{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}
-.trilho figure{flex:0 0 68%;max-width:280px;scroll-snap-align:center}.trilho img{transition:transform .5s}.trilho figure:hover img{transform:rotate(-2deg) scale(.96)}
-.escuro button{width:92px;height:136px;border-radius:12px;background:linear-gradient(160deg,#6d3a93,#2b1c36);transition:.4s}
-.escuro button:hover,.escuro button:focus{transform:translateY(-10px) rotateY(12deg)}
-#carta:not(:empty){animation:surge .6s}
-.brilho{position:fixed;width:8px;height:8px;background:var(--ouro);rotate:45deg;pointer-events:none;animation:some .7s forwards}
-@keyframes some{to{opacity:0;transform:translateY(20px) scale(.2)}}
-.revela{opacity:0;transform:translateY(24px);transition:.7s}.visto{opacity:1;transform:none}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-.zap{position:fixed;left:auto;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));width:62px;height:62px;margin:0;border-radius:50%;background:#1fa855;display:grid;place-items:center;box-shadow:0 8px 24px #0005;z-index:20;animation:pulsa 2.6s infinite}
-.zap svg{width:36px}@keyframes pulsa{0%{box-shadow:0 0 0 0 #1fa85599}70%,100%{box-shadow:0 0 0 18px #1fa85500}}
-.palco{min-width:0}#fada{width:100%;max-width:440px;aspect-ratio:3/4;display:block;margin:auto;filter:drop-shadow(0 0 28px #b58ad0aa)}
-.nota{font-size:13px;opacity:.75}
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
 
-/* SPRINZ — modernização visual */
-:root{--roxo:#32164f;--lilas:#cbb4e8;--nevoa:#f8f4fb;--ouro:#d5b36b;--tinta:#2c1b38}
-body{background:radial-gradient(ellipse at 50% 0%,#eee2f7 0,var(--nevoa) 48%);color:var(--tinta)}
-header{max-width:1180px;padding:18px 24px}
-.marca{display:flex;align-items:center;gap:10px;color:var(--roxo);text-decoration:none}
-.marca-simbolo{width:46px;height:46px;border:1px solid var(--ouro);border-radius:50%;display:grid;place-items:center;font-size:30px;color:var(--ouro)}
-.marca strong{display:block;font:600 28px/1 Fraunces,serif;letter-spacing:3px}.marca small{display:block;font-size:11px;letter-spacing:1.5px}
-nav a{padding:9px 12px;border-radius:20px;transition:.2s}nav a:hover{background:#e9def2}
-section{max-width:1120px;padding:76px 24px}
-.topo{min-height:580px;grid-template-columns:1fr 1fr;gap:42px}.topo>div:first-child{padding:24px 0}.topo p{max-width:520px;font-size:18px}
-.palco{border-radius:48% 48% 18px 18px;background:radial-gradient(ellipse,#e5d4f5 0,#d4bce9 46%,transparent 72%);overflow:hidden}
-#fada{max-width:520px;filter:drop-shadow(0 20px 28px #54306b44)}
-.btn{transition:transform .2s,box-shadow .2s}.btn:hover,button:hover{transform:translateY(-2px);box-shadow:0 8px 24px #4b286322}
-#intencao{background:#fff9;margin:20px auto;border:1px solid #e9dff0}
-.escuro{background:radial-gradient(ellipse at 50% 0%,#65418a,#28123e 70%);max-width:none;padding:76px 20px}
-.escuro h2{font-size:clamp(2rem,4vw,3rem)}.sobretitulo{font-size:11px;letter-spacing:3px;color:#e8d3a0}
+body {
+  background: radial-gradient(ellipse at 50% 0%, #eee2f7 0, var(--nevoa) 48%);
+  color: var(--tinta);
+  font: 17px/1.6 'Nunito Sans', sans-serif;
+  overflow-x: hidden;
+  padding-bottom: calc(92px + env(safe-area-inset-bottom));
+}
+
+h1, h2, h3 {
+  font-family: Fraunces, serif;
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+h1 {
+  font-size: clamp(2.2rem, 6.5vw, 4.2rem);
+}
+
+h2 {
+  font-size: clamp(1.7rem, 4.2vw, 2.35rem);
+  margin-bottom: 12px;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  border-radius: 12px;
+}
+
+/* === Cabeçalho === */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1180px;
+  margin: auto;
+  padding: 16px 20px;
+  gap: 16px;
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--roxo);
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.marca-simbolo {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--ouro);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 26px;
+  color: var(--ouro);
+}
+
+.marca strong {
+  display: block;
+  font: 600 24px/1 Fraunces, serif;
+  letter-spacing: 3px;
+}
+
+.marca small {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 1.2px;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+nav a {
+  color: var(--roxo);
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none;
+  padding: 9px 12px;
+  border-radius: 20px;
+  transition: background 0.2s;
+  white-space: nowrap;
+}
+
+nav a:hover {
+  background: #e9def2;
+}
+
+/* === Seções === */
+section {
+  max-width: 1120px;
+  margin: auto;
+  padding: 64px 20px;
+}
+
+/* === Efeitos globais: rastro + neblina === */
+.page-cursor-trail {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9990;
+}
+
+.topo,
+#cartas {
+  position: relative;
+  overflow: hidden;
+}
+
+.topo > *:not(.hero-fog),
+#cartas > *:not(.hero-fog) {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-fog {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hero-fog.fog-fallback {
+  background:
+    radial-gradient(ellipse at 25% 60%, rgba(229, 212, 245, 0.42), transparent 55%),
+    radial-gradient(ellipse at 78% 42%, rgba(213, 179, 107, 0.22), transparent 58%);
+}
+
+/* === Topo / Hero === */
+.topo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 40px;
+  min-height: 560px;
+  border-radius: 24px;
+}
+
+.topo-texto {
+  padding: 16px 0;
+}
+
+.topo-desc {
+  margin: 16px 0 24px;
+  max-width: 520px;
+  font-size: 18px;
+}
+
+.topo-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.palco {
+  position: relative;
+  min-width: 0;
+  border-radius: 48% 48% 18px 18px;
+  background: radial-gradient(ellipse, #e5d4f5 0, #d4bce9 46%, transparent 72%);
+  overflow: hidden;
+}
+
+#fada {
+  width: 100%;
+  max-width: 480px;
+  aspect-ratio: 3 / 4;
+  display: block;
+  margin: auto;
+  filter: drop-shadow(0 20px 28px #54306b44);
+}
+
+/* === Botões e Chips === */
+button,
+.btn {
+  font: 700 15px 'Nunito Sans', sans-serif;
+  border: 1px solid var(--roxo);
+  border-radius: 30px;
+  padding: 11px 20px;
+  min-height: 44px;
+  background: none;
+  color: var(--roxo);
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn:hover,
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px #4b286322;
+}
+
+.cheio,
+button[aria-pressed="true"] {
+  background: var(--roxo);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ouro);
+  outline-offset: 3px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0;
+}
+
+/* === Seção Intenção / Pedras === */
+#intencao {
+  background: #ffffffaa;
+  margin: 20px auto;
+  border: 1px solid #e9dff0;
+  border-radius: 20px;
+}
+
+.fala {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.fala img {
+  width: 78px;
+  height: 78px;
+  object-fit: contain;
+  flex: none;
+  animation: flutua 6s ease-in-out infinite;
+}
+
+.fala p {
+  background: #fff;
+  padding: 12px 16px;
+  border-radius: 18px 18px 18px 2px;
+  box-shadow: 0 6px 20px #32164f0d;
+}
+
+.duo {
+  display: flex;
+  gap: 22px;
+  align-items: center;
+}
+
+.gema {
+  display: block;
+  width: 70px;
+  height: 144px;
+  flex: none;
+  clip-path: polygon(50% 0, 100% 24%, 100% 76%, 50% 100%, 0 76%, 0 24%);
+  background:
+    linear-gradient(105deg, #fff9 0 8%, transparent 30%),
+    linear-gradient(90deg, var(--cor) 50%, color-mix(in srgb, var(--cor), #000 30%) 50%);
+  animation: flutua 4s ease-in-out infinite;
+  transition: background 0.6s;
+}
+
+@keyframes flutua {
+  50% { transform: translateY(-12px) rotate(6deg); }
+}
+
+#pedra {
+  flex: 1;
+  background: #fff;
+  border-left: 4px solid var(--cor, var(--ouro));
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px #32164f0d;
+  transition: border-color 0.5s;
+}
+
+#pedra a {
+  display: inline-block;
+  margin-top: 8px;
+  color: var(--roxo);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+#pedra.muda {
+  animation: surge 0.5s;
+}
+
+@keyframes surge {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* === Seção Monte a sua === */
+#joia {
+  max-width: 320px;
+  width: 100%;
+  display: block;
+  margin: 12px auto;
+}
+
+.conta {
+  fill: var(--cor);
+  stroke: #fff8;
+  stroke-width: 2;
+  animation: surge 0.5s both;
+}
+
+.pingente {
+  fill: var(--cor);
+  stroke: var(--ouro);
+  stroke-width: 4;
+  transform-origin: 150px 220px;
+  animation: balanca 3s ease-in-out infinite;
+}
+
+@keyframes balanca {
+  0%, 100% { rotate: -5deg; }
+  50% { rotate: 5deg; }
+}
+
+.centraliza {
+  text-align: center;
+}
+
+/* === Catálogo / Trilho === */
+.sub-catalogo {
+  margin-bottom: 20px;
+}
+
+.trilho {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 14px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.trilho figure {
+  flex: 0 0 68%;
+  max-width: 270px;
+  scroll-snap-align: center;
+  background: #fff;
+  padding: 10px;
+  border-radius: 14px;
+  box-shadow: 0 10px 30px #32164f0d;
+  overflow: hidden;
+}
+
+figure img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  transition: transform 0.45s;
+}
+
+.trilho figure:hover img {
+  transform: rotate(-1.5deg) scale(0.97);
+}
+
+figcaption {
+  margin: 8px 0 4px;
+  font-family: Fraunces, serif;
+  font-size: 1.15rem;
+}
+
+figure a {
+  color: var(--roxo);
+  font-weight: 700;
+  font-size: 15px;
+  text-decoration: none;
+  display: inline-block;
+  padding: 6px 0;
+}
+
+.nota {
+  font-size: 13px;
+  opacity: 0.75;
+  margin-top: 8px;
+}
+
+/* === Seção Tarô (Escuro + Cartas 3D Realistas) === */
+.escuro {
+  background: radial-gradient(ellipse at 50% 0%, #65418a, #28123e 72%);
+  color: #fff;
+  max-width: none;
+  text-align: center;
+  padding: 72px 16px;
+}
+
+.mini {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  margin: 0 auto 12px;
+}
+
+.sobretitulo {
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: #e8d3a0;
+  margin-bottom: 6px;
+}
+
+.escuro h2 {
+  font-size: clamp(1.9rem, 4.5vw, 3rem);
+}
+
+.cartas-sub {
+  opacity: 0.9;
+  font-size: 16px;
+}
+
 .baralho {
   display: flex;
   justify-content: center;
-  gap: clamp(14px, 4vw, 38px);
-  margin: 34px auto 20px;
+  align-items: center;
+  gap: clamp(10px, 3.5vw, 36px);
+  margin: 34px auto 22px;
   perspective: 1200px;
+  max-width: 760px;
 }
 
 .carta-tarot {
-  width: clamp(102px, 28vw, 180px);
-  aspect-ratio: 2 / 3.4;
+  width: clamp(98px, 28vw, 185px);
+  aspect-ratio: 2 / 3.35;
   padding: 0;
   border: 0;
   background: transparent;
   cursor: pointer;
   perspective: 1200px;
+  border-radius: 14px;
+  min-height: 0;
   -webkit-tap-highlight-color: transparent;
+}
+
+.carta-tarot:hover {
+  transform: none;
+  box-shadow: none;
 }
 
 .carta-inner {
@@ -91,7 +478,7 @@ section{max-width:1120px;padding:76px 24px}
   width: 100%;
   height: 100%;
   transform-style: preserve-3d;
-  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .carta-tarot.revelada .carta-inner {
@@ -108,7 +495,9 @@ section{max-width:1120px;padding:76px 24px}
   border-radius: 14px;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
-  box-shadow: 0 18px 36px rgba(10, 4, 18, 0.6), 0 0 0 1px rgba(213, 179, 107, 0.45);
+  box-shadow:
+    0 18px 36px rgba(10, 4, 18, 0.62),
+    0 0 0 1px rgba(213, 179, 107, 0.48);
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -116,13 +505,12 @@ section{max-width:1120px;padding:76px 24px}
   justify-content: center;
 }
 
-/* Verso estilo tarô místico */
 .carta-verso {
   background:
-    radial-gradient(circle at 50% 50%, rgba(213, 179, 107, 0.16) 0%, transparent 60%),
-    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.025) 0 2px, transparent 2px 8px),
+    radial-gradient(circle at 50% 50%, rgba(213, 179, 107, 0.18) 0%, transparent 60%),
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.03) 0 2px, transparent 2px 8px),
     linear-gradient(155deg, #4b2a73 0%, #241038 55%, #160924 100%);
-  padding: 9px;
+  padding: 8px;
 }
 
 .tarot-moldura {
@@ -136,60 +524,269 @@ section{max-width:1120px;padding:76px 24px}
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 14px;
+  gap: 12px;
   color: #f4dfae;
 }
 
 .tarot-sol {
-  font-size: clamp(32px, 8vw, 56px);
-  text-shadow: 0 0 18px rgba(244, 223, 174, 0.7);
+  font-size: clamp(28px, 7.5vw, 54px);
+  text-shadow: 0 0 18px rgba(244, 223, 174, 0.72);
+  line-height: 1;
 }
 
 .tarot-moldura small {
-  font-size: 9px;
-  letter-spacing: 3px;
+  font-size: clamp(8px, 2vw, 10px);
+  letter-spacing: 2.5px;
 }
 
-/* Frente estilo pergaminho clássico */
 .carta-frente {
   transform: rotateY(180deg);
-  background:
-    radial-gradient(circle at 50% 25%, #fffdf8 0%, #f1e4cc 68%, #e2cfa9 100%);
+  background: radial-gradient(circle at 50% 25%, #fffdf8 0%, #f1e4cc 68%, #e2cfa9 100%);
   color: #32164f;
-  padding: 14px 10px;
-  border: 6px solid #f7efde;
+  padding: 12px 8px;
+  border: 5px solid #f7efde;
   outline: 1.5px solid #c9a24b;
-  outline-offset: -11px;
+  outline-offset: -9px;
   justify-content: space-between;
   text-align: center;
 }
 
 .tarot-numeral {
-  font: 600 12px/1 Fraunces, serif;
+  font: 600 clamp(10px, 2.5vw, 13px)/1 Fraunces, serif;
   letter-spacing: 2px;
   color: #8c6a2b;
 }
 
 .tarot-icone {
-  font-size: clamp(34px, 8vw, 54px);
+  font-size: clamp(28px, 7vw, 52px);
   color: #45215f;
+  line-height: 1;
   filter: drop-shadow(0 4px 10px rgba(69, 33, 95, 0.2));
 }
 
 .carta-frente strong {
-  font: 600 clamp(13px, 3.2vw, 17px)/1.1 Fraunces, serif;
+  font: 600 clamp(11px, 2.8vw, 16px)/1.1 Fraunces, serif;
   text-transform: uppercase;
-  letter-spacing: 1px;
+  letter-spacing: 0.6px;
 }
 
 .carta-frente small {
-  font-size: clamp(10px, 2.3vw, 12px);
-  line-height: 1.3;
+  font-size: clamp(9px, 2.1vw, 11.5px);
+  line-height: 1.25;
   color: #4a335c;
 }
-/* === Efeitos: rastro do mouse + neblina === */
-.page-cursor-trail{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2147483647}
-.topo,#cartas{position:relative;overflow:hidden}
-.topo>*:not(.hero-fog),#cartas>*:not(.hero-fog){position:relative;z-index:2}
-.hero-fog{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
-.hero-fog.fog-fallback{background:radial-gradient(ellipse at 25% 60%,rgba(229,212,245,.4),transparent 55%),radial-gradient(ellipse at 78% 42%,rgba(213,179,107,.22),transparent 58%)}
+
+#carta {
+  min-height: 3.4em;
+  max-width: 540px;
+  margin: 18px auto 0;
+  padding: 16px 20px;
+  border: 1px solid #d8bd82;
+  border-radius: 16px;
+  background: #ffffff14;
+  font: clamp(1.05rem, 3.2vw, 1.3rem)/1.35 Fraunces, serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#carta:empty {
+  border-color: transparent;
+  background: transparent;
+}
+
+/* === Lojas === */
+.lojas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.lojas div {
+  background: #fff;
+  padding: 22px;
+  border-radius: 14px;
+  border: 1px solid #eee4f3;
+  box-shadow: 0 8px 28px #32164f0b;
+}
+
+.lojas a {
+  display: inline-block;
+  margin-top: 8px;
+  color: var(--roxo);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.aviso-saude {
+  margin-top: 18px;
+  font-size: 13.5px;
+  opacity: 0.8;
+}
+
+/* === Botão Flutuante WhatsApp === */
+.zap {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: #1fa855;
+  border: none;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+  z-index: 9995;
+  text-decoration: none;
+  animation: pulsa 2.6s infinite;
+  transition: transform 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.zap:hover {
+  transform: scale(1.06);
+}
+
+.zap:active {
+  transform: scale(0.95);
+}
+
+.zap svg {
+  width: 32px;
+  height: 32px;
+  display: block;
+}
+
+@keyframes pulsa {
+  0% { box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28), 0 0 0 0 rgba(31, 168, 85, 0.65); }
+  70%, 100% { box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28), 0 0 0 18px rgba(31, 168, 85, 0); }
+}
+
+/* === Revelação ao rolar === */
+.revela {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+.visto {
+  opacity: 1;
+  transform: none;
+}
+
+/* === Responsividade Mobile === */
+@media (max-width: 719px) {
+  header {
+    flex-direction: column;
+    align-items: center;
+    padding: 14px 16px 8px;
+    gap: 10px;
+  }
+
+  nav {
+    width: 100%;
+    justify-content: center;
+    gap: 4px;
+  }
+
+  nav a {
+    font-size: 13px;
+    padding: 7px 10px;
+  }
+
+  section {
+    padding: 48px 16px;
+  }
+
+  .topo {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    gap: 24px;
+    padding-top: 24px;
+    border-radius: 0;
+  }
+
+  .topo-texto {
+    text-align: center;
+  }
+
+  .topo-desc {
+    font-size: 16px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .topo-acoes {
+    justify-content: center;
+  }
+
+  .palco {
+    max-width: 360px;
+    margin: auto;
+  }
+
+  .duo {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .gema {
+    width: 56px;
+    height: 112px;
+  }
+
+  #pedra {
+    width: 100%;
+    border-left: none;
+    border-top: 4px solid var(--cor, var(--ouro));
+  }
+
+  .baralho {
+    gap: 8px;
+  }
+
+  .carta-tarot {
+    width: 30vw;
+  }
+
+  .carta-verso {
+    padding: 6px;
+  }
+
+  .tarot-moldura {
+    outline-offset: -3px;
+    gap: 6px;
+  }
+
+  .carta-frente {
+    border-width: 3px;
+    outline-offset: -6px;
+    padding: 8px 4px;
+  }
+
+  .lojas {
+    grid-template-columns: 1fr;
+  }
+
+  .zap {
+    width: 56px;
+    height: 56px;
+    right: max(14px, env(safe-area-inset-right));
+    bottom: max(14px, env(safe-area-inset-bottom));
+  }
+
+  .zap svg {
+    width: 29px;
+    height: 29px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
